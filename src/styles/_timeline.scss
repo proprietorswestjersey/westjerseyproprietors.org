@@ -1,0 +1,27 @@
+// The History chronology, drawn as a vertical timeline: a marker on each
+// year heading and a rule down the entries under it.
+.timeline {
+  > h2 {
+    position: relative;
+    padding-inline-start: var(--spacer-8);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+
+    &::before {
+      position: absolute;
+      inset-block-start: 0.35em;
+      inset-inline-start: 0;
+      width: 0.75rem;
+      height: 0.75rem;
+      content: "";
+      background: var(--primary-base);
+      border-radius: 50%;
+    }
+  }
+
+  > h2 ~ p {
+    padding-inline-start: var(--spacer-8);
+    margin-inline-start: calc(0.375rem - 1px);
+    border-inline-start: 2px solid var(--border-color);
+  }
+}

@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import PrevNext from "../../components/PrevNext.astro";
 import Section from "../../layouts/Section.astro";
-import { chapterHref, chapterNav, chapters, parts, title } from "../../data/concessions";
+import { chapterHref, chapterNav, chapters } from "../../data/concessions";
 
 export const getStaticPaths = (async () => {
   const all = await chapters();
@@ -15,7 +15,6 @@ export const getStaticPaths = (async () => {
 
 const { chapter, prev, next } = Astro.props;
 const { Content } = await render(chapter);
-const part = parts.find((p) => p.number === chapter.data.part);
 const link = (c: typeof chapter | undefined) =>
   c && { href: chapterHref(c.data.number), label: `Chapter ${c.data.number}` };
 ---
@@ -28,12 +27,7 @@ const link = (c: typeof chapter | undefined) =>
   groups={chapterNav}
   compactNav
 >
-  <p class="eyebrow">
-    {title} · {part?.title}
-  </p>
   <h1>Chapter {chapter.data.number}</h1>
-  <div class="pamphlet">
-    <Content />
-  </div>
+  <Content />
   <PrevNext prev={link(prev)} next={link(next)} />
 </Section>

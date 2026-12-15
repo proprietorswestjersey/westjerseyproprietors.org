@@ -1,6 +1,7 @@
 ---
-import Base from "../layouts/Base.astro";
-import { nytArticles, related, teaching, type Link } from "../data/resources";
+import LinkList from "../components/LinkList.astro";
+import Page from "../layouts/Page.astro";
+import { nytArticles, related, teaching } from "../data/resources";
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
@@ -9,51 +10,33 @@ const formatDate = (iso: string) =>
     day: "numeric",
     timeZone: "UTC",
   });
+
+const articles = nytArticles.map((article) => ({
+  href: article.href,
+  title: article.title ?? formatDate(article.date),
+  note: article.title ? formatDate(article.date) : `Page ${article.page}`,
+}));
+const links = (list: typeof teaching) =>
+  list.map(({ href, title, description }) => ({ href, title, note: description }));
 ---
 
-<Base
+<Page
   title="Resources"
   description="Newspaper coverage, teaching material and related sites about the West Jersey proprietors."
 >
-  <div class="container measure-container">
-    <h1>Resources</h1>
-    <p class="lead">Where to read more about the West Jersey proprietors.</p>
+  <h1>Resources</h1>
+  <p class="text-lg">Where to read more about the West Jersey proprietors.</p>
 
-    <section aria-labelledby="nyt">
-      <h2 id="nyt">The New York Times</h2>
-      <p>
-        The Times has covered the proprietors and their elections since the 1890s. Older articles
-        open in TimesMachine, which needs a Times subscription.
-      </p>
-      <ul class="resource-list">
-        {nytArticles.map((article) => (
-          <li>
-            <a href={article.href}>{article.title ?? formatDate(article.date)}</a>
-            <span class="fg-3">
-              {article.title ? formatDate(article.date) : `Page ${article.page}`}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
+  <h2>The New York Times</h2>
+  <p>
+    The Times has covered the proprietors and their elections since the 1890s. Older articles open
+    in TimesMachine, which needs a Times subscription.
+  </p>
+  <LinkList items={articles} />
 
-    {(
-      [
-        ["teaching", "For teachers", teaching],
-        ["related", "Related sites", related],
-      ] as const
-    ).map(([id, heading, links]: readonly [string, string, readonly Link[]]) => (
-      <section aria-labelledby={id}>
-        <h2 id={id}>{heading}</h2>
-        <ul class="resource-list">
-          {links.map((link) => (
-            <li>
-              <a href={link.href}>{link.title}</a>
-              <span class="fg-3">{link.description}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
-</Base>
+  <h2>For teachers</h2>
+  <LinkList items={links(teaching)} />
+
+  <h2>Related sites</h2>
+  <LinkList items={links(related)} />
+</Page>
