@@ -1,0 +1,28 @@
+---
+import { isCurrentTab, siteName, tabs } from "../data/site";
+
+const { pathname } = Astro.url;
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="/">
+      {siteName}
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav nav-underline">
+        {tabs.map(({ href, label }) => (
+          <li class="nav-item">
+            <a
+              class:list={["nav-link", { active: isCurrentTab(href, pathname) }]}
+              href={href}
+              aria-current={isCurrentTab(href, pathname) ? "page" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
