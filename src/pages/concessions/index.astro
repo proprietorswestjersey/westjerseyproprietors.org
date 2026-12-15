@@ -29,9 +29,11 @@ const note = await getEntry("pamphlet", "transcription-note");
       <h2 id={`part-${part.number}`} class="part-title">
         {part.title}
       </h2>
-      <p class="fg-3">
-        Chapters {part.first}–{part.last}
-      </p>
+      {part.title !== `Chapters ${part.first}–${part.last}` && (
+        <p class="fg-3">
+          Chapters {part.first}–{part.last}
+        </p>
+      )}
       <ul class="chapter-list">
         {Array.from({ length: part.last - part.first + 1 }, (_, i) => part.first + i).map((n) => (
           <li>
