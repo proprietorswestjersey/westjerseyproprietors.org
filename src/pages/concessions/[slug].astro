@@ -1,0 +1,39 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import PrevNext from "../../components/PrevNext.astro";
+import Section from "../../layouts/Section.astro";
+import { chapterHref, chapterNav, chapters, parts, title } from "../../data/concessions";
+
+export const getStaticPaths = (async () => {
+  const all = await chapters();
+  return all.map((chapter, index) => ({
+    params: { slug: chapter.id },
+    props: { chapter, prev: all[index - 1], next: all[index + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { chapter, prev, next } = Astro.props;
+const { Content } = await render(chapter);
+const part = parts.find((p) => p.number === chapter.data.part);
+const link = (c: typeof chapter | undefined) =>
+  c && { href: chapterHref(c.data.number), label: `Chapter ${c.data.number}` };
+---
+
+<Section
+  title={`Chapter ${chapter.data.number}`}
+  description={`Chapter ${chapter.data.number} of the 1677 Concessions and Agreements of West New Jersey.`}
+  navLabel="Chapters"
+  navHome={{ href: "/concessions", label: "Contents" }}
+  groups={chapterNav}
+  compactNav
+>
+  <p class="eyebrow">
+    {title} · {part?.title}
+  </p>
+  <h1>Chapter {chapter.data.number}</h1>
+  <div class="pamphlet">
+    <Content />
+  </div>
+  <PrevNext prev={link(prev)} next={link(next)} />
+</Section>

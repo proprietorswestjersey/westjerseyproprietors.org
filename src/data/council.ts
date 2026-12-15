@@ -8,8 +8,7 @@ export async function councilSections() {
 }
 
 export function councilNav(sections: Awaited<ReturnType<typeof councilSections>>): NavItem[] {
-  return [
-    { href: "/council", label: "All of the council" },
-    ...sections.map((s) => ({ href: `/council/${s.id}`, label: s.data.label })),
-  ];
+  return sections.map((s) => ({ href: `/council/${s.id}`, label: s.data.label }));
 }
+
+export const councilHome: NavItem = { href: "/council", label: "All sections" };

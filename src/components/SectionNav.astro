@@ -8,15 +8,26 @@ export interface NavGroup {
 
 interface Props {
   label: string;
+  /** The section's landing page, listed first. */
+  home?: NavItem;
   groups: readonly NavGroup[];
   compact?: boolean;
 }
 
-const { label, groups, compact = false } = Astro.props;
+const { label, home, groups, compact = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <nav class:list={["section-nav", { "section-nav-compact": compact }]} aria-label={label}>
+  {home && (
+    <a
+      class="section-nav-home"
+      href={home.href}
+      aria-current={home.href === path ? "page" : undefined}
+    >
+      {home.label}
+    </a>
+  )}
   {groups.map(({ title, items }) => (
     <>
       {title && <p class="section-nav-title">{title}</p>}

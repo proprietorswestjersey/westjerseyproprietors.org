@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import PrevNext from "../../components/PrevNext.astro";
 import Section from "../../layouts/Section.astro";
-import { councilNav, councilSections } from "../../data/council";
+import { councilHome, councilNav, councilSections } from "../../data/council";
 
 export const getStaticPaths = (async () => {
   const sections = await councilSections();
@@ -22,6 +22,7 @@ const link = (s: typeof section | undefined) =>
 <Section
   title={section.data.title}
   navLabel="The Council"
+  navHome={councilHome}
   groups={[{ items: councilNav(sections) }]}
 >
   <p class="eyebrow">The Council</p>

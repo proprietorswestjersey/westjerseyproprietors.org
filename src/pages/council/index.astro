@@ -1,7 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import Section from "../../layouts/Section.astro";
-import { councilNav, councilSections } from "../../data/council";
+import { councilHome, councilNav, councilSections } from "../../data/council";
 import { pamphlet } from "../../data/pamphlet";
 
 const sections = await councilSections();
@@ -20,6 +20,7 @@ function nested(html: string): string {
   title="The Council"
   description="How the Council of Proprietors of West Jersey came to be, how it is elected, and what it does."
   navLabel="The Council"
+  navHome={councilHome}
   groups={[{ items: councilNav(sections) }]}
 >
   <p class="eyebrow">From the {pamphlet.imprint.split(" · ").at(-1)} pamphlet</p>
