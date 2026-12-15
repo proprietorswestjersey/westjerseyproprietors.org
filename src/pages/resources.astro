@@ -28,9 +28,7 @@ const formatDate = (iso: string) =>
       <ul class="resource-list">
         {nytArticles.map((article) => (
           <li>
-            <a href={article.href}>
-              {article.title ?? `The New York Times, ${formatDate(article.date)}`}
-            </a>
+            <a href={article.href}>{article.title ?? formatDate(article.date)}</a>
             <span class="fg-3">
               {article.title ? formatDate(article.date) : `Page ${article.page}`}
             </span>

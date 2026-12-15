@@ -16,16 +16,16 @@ export const getStaticPaths = (async () => {
 const { section, prev, next, sections } = Astro.props;
 const { Content } = await render(section);
 const link = (s: typeof section | undefined) =>
-  s && { href: `/council/${s.id}`, label: s.data.title };
+  s && { href: `/council/${s.id}`, label: s.data.label };
 ---
 
 <Section
-  title={section.data.title}
+  title={section.data.label}
   navLabel="The Council"
   groups={[{ items: councilNav(sections) }]}
 >
   <p class="eyebrow">The Council</p>
-  <h1>{section.data.title}</h1>
+  <h1>{section.data.label}</h1>
   <div class:list={["pamphlet", { timeline: section.id === "history" }]}>
     <Content />
   </div>
