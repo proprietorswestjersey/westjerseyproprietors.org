@@ -1,4 +1,6 @@
 import { getCollection } from "astro:content";
+import { z } from "astro/zod";
+import summaries from "./council.json";
 import type { NavItem } from "./site";
 
 /** Council sections in the pamphlet's order. */
@@ -11,13 +13,7 @@ export function councilNav(sections: Awaited<ReturnType<typeof councilSections>>
   return sections.map((s) => ({ href: `/council/${s.id}`, label: s.data.label }));
 }
 
-/** One line on each section, for the Council overview. */
-export const councilSummaries: Readonly<Record<string, string>> = {
-  history: "How the colony and its proprietors came to be, from 1497 to 1814.",
-  elections: "Where and when the proprietors elect the council each April.",
-  duties: "The council’s officers, and what it decides for the proprietors.",
-  "surveyor-general": "The council’s surveyor, and the Surveyors General from 1688.",
-  propriety: "What a share in West Jersey is, and who may vote.",
-  "east-west-line": "The long dispute over the line between East and West Jersey.",
-  "land-titles": "How land that has never been granted gets its original title.",
-};
+/** One line on each section, for the Council overview. Edited in the CMS. */
+export const councilSummaries: Readonly<Record<string, string>> = z
+  .record(z.string(), z.string())
+  .parse(summaries);

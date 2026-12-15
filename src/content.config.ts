@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import type { Loader, LoaderContext } from "astro/loaders";
+import { glob, type Loader, type LoaderContext } from "astro/loaders";
 import { z } from "astro/zod";
 import { parsePamphlet, type Pamphlet } from "./content/pamphlet.ts";
 import source from "./content/west-jersey-proprietors-reconciled.md?raw";
@@ -59,4 +59,10 @@ const chapters = defineCollection({
   schema: z.object({ number: z.number().int(), part: z.number().int() }),
 });
 
-export const collections = { council, chapters };
+/** Pages whose copy is edited in the CMS (`public/admin/config.yml`). */
+const pages = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  schema: z.object({ lead: z.string() }),
+});
+
+export const collections = { council, chapters, pages };
