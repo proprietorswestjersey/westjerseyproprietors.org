@@ -290,6 +290,10 @@ h1 {
     display: flex;
     flex-direction: column;
     padding-block: var(--spacer-4);
-    border-block-end: var(--border-width) solid var(--border-color);
+  }
+
+  // Rules only between items, not after the last one.
+  li + li {
+    border-block-start: var(--border-width) solid var(--border-color);
   }
 }
