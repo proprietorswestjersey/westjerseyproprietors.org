@@ -1,35 +1,27 @@
 ---
-import Section from "../../layouts/Section.astro";
-import { councilHome, councilNav, councilSections } from "../../data/council";
+import Base from "../../layouts/Base.astro";
+import { councilSections, councilSummaries } from "../../data/council";
 
 const sections = await councilSections();
-
-/** Moves a section's headings down a level to sit under its h2. */
-function nested(html: string): string {
-  return html.replace(
-    /<(\/?)h([2-5])\b/g,
-    (_, slash: string, level: string) => `<${slash}h${Number(level) + 1}`,
-  );
-}
 ---
 
-<Section
+<Base
   title="The Council"
   description="How the Council of Proprietors of West Jersey came to be, how it is elected, and what it does."
-  navLabel="The Council"
-  navHome={councilHome}
-  groups={[{ items: councilNav(sections) }]}
 >
-  <h1>The Council</h1>
-  {sections.map((section) => (
-    <section class="council-section" aria-labelledby={section.id}>
-      <h2 id={section.id}>
-        <a href={`/council/${section.id}`}>{section.data.title}</a>
-      </h2>
-      <div
-        class:list={["pamphlet", { timeline: section.id === "history" }]}
-        set:html={nested(section.rendered?.html ?? "")}
-      />
-    </section>
-  ))}
-</Section>
+  <div class="container measure-container">
+    <h1>The Council</h1>
+    <p class="lead">
+      Nine proprietors, elected each April, and the Surveyor General make up the Council of
+      Proprietors of West Jersey.
+    </p>
+    <ul class="resource-list">
+      {sections.map((section) => (
+        <li>
+          <a href={`/council/${section.id}`}>{section.data.title}</a>
+          <span class="fg-3">{councilSummaries[section.id]}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
