@@ -25,6 +25,12 @@ const link = (s: typeof section | undefined) =>
   groups={[{ items: councilNav(sections) }]}
 >
   <h1>{section.data.label}</h1>
-  <Content />
+  {section.id === "history" ? (
+    <div class="timeline prose">
+      <Content />
+    </div>
+  ) : (
+    <Content />
+  )}
   <PrevNext prev={link(prev)} next={link(next)} />
 </Section>
