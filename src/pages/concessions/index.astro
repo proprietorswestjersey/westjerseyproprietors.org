@@ -1,50 +1,39 @@
 ---
-import { getEntry } from "astro:content";
-import Section from "../../layouts/Section.astro";
-import { chapterHref, chapterNav, parts, subtitle, title } from "../../data/concessions";
-
-const note = await getEntry("pamphlet", "transcription-note");
+import Base from "../../layouts/Base.astro";
+import { chapterHref, parts, subtitle, title } from "../../data/concessions";
 ---
 
-<Section
+<Base
   title={title}
-  description="The 1677 Concessions and Agreements of West New Jersey, chapter by chapter, as printed in the 1964 pamphlet."
-  navLabel="Chapters"
-  navHome={{ href: "/concessions", label: "Contents" }}
-  groups={chapterNav}
-  compactNav
+  description="The 1677 Concessions and Agreements of West New Jersey, chapter by chapter."
 >
-  <p class="eyebrow">1677</p>
-  <h1>{title}</h1>
-  <p class="lead">{subtitle}</p>
-  <div class="measure">
+  <div class="container measure-container">
+    <p class="eyebrow">1677</p>
+    <h1>{title}</h1>
+    <p class="lead">{subtitle}</p>
     <p>
       The Concessions and Agreements set out how the Province of West New Jersey would be governed
-      and how its land would be laid out. The text here follows the 1964 pamphlet, with its original
-      spelling, one chapter to a page.
+      and how its land would be laid out. The text keeps its original spelling, one chapter to a
+      page.
     </p>
+    {parts.map((part) => (
+      <section aria-labelledby={`part-${part.number}`}>
+        <h2 id={`part-${part.number}`} class="part-title">
+          {part.title}
+        </h2>
+        {part.title !== `Chapters ${part.first}–${part.last}` && (
+          <p class="fg-3">
+            Chapters {part.first}–{part.last}
+          </p>
+        )}
+        <ul class="chapter-list">
+          {Array.from({ length: part.last - part.first + 1 }, (_, i) => part.first + i).map((n) => (
+            <li>
+              <a href={chapterHref(n)}>Chapter {n}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
-  {parts.map((part) => (
-    <section aria-labelledby={`part-${part.number}`}>
-      <h2 id={`part-${part.number}`} class="part-title">
-        {part.title}
-      </h2>
-      {part.title !== `Chapters ${part.first}–${part.last}` && (
-        <p class="fg-3">
-          Chapters {part.first}–{part.last}
-        </p>
-      )}
-      <ul class="chapter-list">
-        {Array.from({ length: part.last - part.first + 1 }, (_, i) => part.first + i).map((n) => (
-          <li>
-            <a href={chapterHref(n)}>Chapter {n}</a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
-  <details class="transcription-note small fg-3">
-    <summary>About this transcription</summary>
-    <div set:html={note?.rendered?.html} />
-  </details>
-</Section>
+</Base>

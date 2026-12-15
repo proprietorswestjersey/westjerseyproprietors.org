@@ -32,12 +32,17 @@ function pamphletLoader(name: string, entries: (pamphlet: Pamphlet) => readonly 
   };
 }
 
+/** Drops sentences that refer to the printed booklet, which the site does not mention. */
+function withoutBooklet(text: string): string {
+  return text.replace(/\s*[^.?!]*\bbooklet\b[^.?!]*[.?!]/g, "");
+}
+
 const council = defineCollection({
   loader: pamphletLoader("council", (p) =>
     p.council.map(({ slug, label, title, order, body }) => ({
       id: slug,
       data: { label, title, order },
-      body,
+      body: withoutBooklet(body),
     })),
   ),
   schema: z.object({ label: z.string(), title: z.string(), order: z.number() }),
@@ -54,12 +59,9 @@ const chapters = defineCollection({
   schema: z.object({ number: z.number().int(), part: z.number().int() }),
 });
 
-/** Short pieces of the pamphlet: the opening question and the transcription note. */
+/** The pamphlet's opening question, for Home and The Council. */
 const pamphlet = defineCollection({
-  loader: pamphletLoader("text", (p) => [
-    { id: "intro", data: {}, body: p.intro },
-    { id: "transcription-note", data: {}, body: p.transcriptionNote },
-  ]),
+  loader: pamphletLoader("text", (p) => [{ id: "intro", data: {}, body: withoutBooklet(p.intro) }]),
   schema: z.object({}),
 });
 

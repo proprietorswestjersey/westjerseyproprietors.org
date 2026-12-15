@@ -59,12 +59,6 @@ body {
   padding-block: var(--spacer-10) var(--spacer-12);
 }
 
-.site-footer {
-  padding-block: var(--spacer-8);
-  background: var(--bg-1);
-  border-block-start: var(--border-width) solid var(--border-color);
-}
-
 // A readable measure for running text.
 .measure {
   max-width: 42rem;
@@ -260,21 +254,6 @@ body {
   }
 }
 
-.section-cards {
-  display: grid;
-  gap: var(--spacer-7);
-  padding: 0;
-  list-style: none;
-
-  @media (width >= $md) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .card {
-    height: 100%;
-  }
-}
-
 .chapter-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
@@ -288,44 +267,19 @@ body {
   font-size: var(--font-size-xl);
 }
 
-.transcription-note {
-  margin-block-start: var(--spacer-12);
-
-  summary {
-    cursor: pointer;
-  }
-
-  div {
-    margin-block-start: var(--spacer-3);
-  }
-}
-
+// Running text at a readable width, aligned with the header.
 .measure-container {
-  max-width: 42rem;
+  > * {
+    max-width: 42rem;
+  }
 
   > section {
     margin-block-start: var(--spacer-12);
   }
 }
 
-.home-intro {
-  margin-block-end: var(--spacer-12);
-}
-
 h1 {
   margin-block-end: var(--spacer-6);
-}
-
-.section-cards .card-title {
-  font-size: var(--font-size-xl);
-
-  a {
-    text-decoration: none;
-  }
-}
-
-.elections {
-  margin-block-start: var(--spacer-12);
 }
 
 .resource-list {

@@ -4,51 +4,14 @@ import Base from "../layouts/Base.astro";
 import { siteName } from "../data/site";
 
 const intro = await getEntry("pamphlet", "intro");
-
-const cards = [
-  {
-    href: "/council",
-    title: "The Council",
-    text: "How the council came to be, how its members are elected, and what it does.",
-  },
-  {
-    href: "/concessions",
-    title: "Concessions and Agreements",
-    text: "The 1677 founding document of West New Jersey, chapter by chapter.",
-  },
-  {
-    href: "/resources",
-    title: "Resources",
-    text: "Newspaper coverage since 1893, a lesson plan for teachers, and related sites.",
-  },
-];
 ---
 
 <Base title={siteName}>
-  <div class="container">
-    <section class="measure-container home-intro">
-      <h1>{siteName}</h1>
-      <div class="lead" set:html={intro?.rendered?.html} />
-    </section>
+  <div class="container measure-container">
+    <h1>{siteName}</h1>
+    <div class="lead" set:html={intro?.rendered?.html} />
 
-    <ul class="section-cards">
-      {cards.map(({ href, title, text }) => (
-        <li>
-          <div class="card">
-            <div class="card-body">
-              <h2 class="card-title">
-                <a class="stretched-link" href={href}>
-                  {title}
-                </a>
-              </h2>
-              <p class="mb-0">{text}</p>
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
-
-    <section class="measure-container elections" aria-labelledby="elections">
+    <section aria-labelledby="elections">
       <h2 id="elections">Annual elections</h2>
       <p>
         Each April the proprietors elect the council. Five members are elected at Burlington on

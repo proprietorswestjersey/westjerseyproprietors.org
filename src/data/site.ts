@@ -15,9 +15,6 @@ export const tabs: readonly NavItem[] = [
   { href: "/resources", label: "Resources" },
 ];
 
-export const sourceLine =
-  "Text from the 1964 pamphlet “West Jersey Proprietors and Council of Proprietors”, Revell Press, Burlington, New Jersey.";
-
 /** Whether `href` is the current tab for `pathname`. */
 export function isCurrentTab(href: string, pathname: string): boolean {
   const path = pathname.replace(/\/$/, "") || "/";
