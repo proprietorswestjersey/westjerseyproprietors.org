@@ -1,0 +1,34 @@
+---
+import type { NavItem } from "../data/site";
+
+export interface NavGroup {
+  readonly title?: string;
+  readonly items: readonly NavItem[];
+}
+
+interface Props {
+  label: string;
+  groups: readonly NavGroup[];
+  compact?: boolean;
+}
+
+const { label, groups, compact = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<nav class:list={["section-nav", { "section-nav-compact": compact }]} aria-label={label}>
+  {groups.map(({ title, items }) => (
+    <>
+      {title && <p class="section-nav-title">{title}</p>}
+      <ul>
+        {items.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={href === path ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</nav>

@@ -1,0 +1,27 @@
+---
+import type { NavItem } from "../data/site";
+
+interface Props {
+  prev?: NavItem | undefined;
+  next?: NavItem | undefined;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class="prev-next" aria-label="Previous and next">
+    {prev && (
+      <a class="prev" href={prev.href} rel="prev">
+        <span class="label">Previous</span>
+        {prev.label}
+      </a>
+    )}
+    {next && (
+      <a class="next" href={next.href} rel="next">
+        <span class="label">Next</span>
+        {next.label}
+      </a>
+    )}
+  </nav>
+)}

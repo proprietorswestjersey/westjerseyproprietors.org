@@ -1,0 +1,39 @@
+---
+import { getEntry } from "astro:content";
+import Section from "../../layouts/Section.astro";
+import { councilNav, councilSections } from "../../data/council";
+import { pamphlet } from "../../data/pamphlet";
+
+const sections = await councilSections();
+const intro = await getEntry("pamphlet", "intro");
+
+/** Moves a section's headings down a level to sit under its h2. */
+function nested(html: string): string {
+  return html.replace(
+    /<(\/?)h([2-5])\b/g,
+    (_, slash: string, level: string) => `<${slash}h${Number(level) + 1}`,
+  );
+}
+---
+
+<Section
+  title="The Council"
+  description="How the Council of Proprietors of West Jersey came to be, how it is elected, and what it does."
+  navLabel="The Council"
+  groups={[{ items: councilNav(sections) }]}
+>
+  <p class="eyebrow">From the {pamphlet.imprint.split(" · ").at(-1)} pamphlet</p>
+  <h1>The Council</h1>
+  <div class="pamphlet lead" set:html={intro?.rendered?.html} />
+  {sections.map((section) => (
+    <section
+      class:list={["pamphlet", { timeline: section.id === "history" }]}
+      aria-labelledby={section.id}
+    >
+      <h2 id={section.id}>
+        <a href={`/council/${section.id}`}>{section.data.title}</a>
+      </h2>
+      <Fragment set:html={nested(section.rendered?.html ?? "")} />
+    </section>
+  ))}
+</Section>

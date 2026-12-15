@@ -1,0 +1,23 @@
+---
+import Base from "./Base.astro";
+import SectionNav, { type NavGroup } from "../components/SectionNav.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  navLabel: string;
+  groups: readonly NavGroup[];
+  compactNav?: boolean;
+}
+
+const { title, description, navLabel, groups, compactNav } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class="container section-layout">
+    <SectionNav label={navLabel} groups={groups} compact={compactNav} />
+    <article>
+      <slot />
+    </article>
+  </div>
+</Base>

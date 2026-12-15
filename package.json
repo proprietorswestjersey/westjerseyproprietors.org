@@ -8,10 +8,11 @@
     "fix": "oxfmt && oxlint --fix",
     "preview": "astro preview",
     "start": "astro dev",
-    "test": "oxfmt --check && oxlint"
+    "test": "oxfmt --check && oxlint && node --test \"src/**/*.test.ts\""
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
     "astro": "^7.5.1",
     "bootstrap": "6.0.0-alpha.1",
     "bootstrap-flexoki": "^0.1.0",
