@@ -1,0 +1,108 @@
+# Sveltia CMS: https://sveltiacms.app/en/docs
+# Editors sign in at https://westjerseyproprietors.org/admin/ with a username
+# and password from Sveltia CMS Additions, so they need no GitHub account.
+# Each saved change is a commit to main, which CI checks and Cloudflare deploys.
+backend:
+  name: github
+  repo: proprietorswestjersey/westjerseyproprietors.org
+  branch: main
+  auth_type: additions
+  # TODO: replace with the Worker URL once Sveltia CMS Additions is deployed.
+  base_url: https://sveltia-cms-additions.example.workers.dev
+
+site_url: https://westjerseyproprietors.org
+display_url: https://westjerseyproprietors.org
+media_folder: public/media
+public_folder: /media
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home
+        file: src/content/pages/home.md
+        preview_path: /
+        fields:
+          - name: lead
+            label: Opening sentence
+            widget: text
+            hint: Shown in larger type under the title.
+          - name: body
+            label: Text
+            widget: richtext
+            hint: Use Heading 2 for section titles. Link to other pages with paths such as /council.
+
+  - name: council
+    label: The Council
+    description: The one-line summary of each section on the Council page. The section text comes from the 1964 pamphlet and is not edited here.
+    files:
+      - name: summaries
+        label: Overview summaries
+        file: src/data/council.json
+        format: json
+        preview_path: /council
+        fields:
+          - { name: history, label: History, widget: string }
+          - { name: elections, label: Elections, widget: string }
+          - { name: duties, label: Duties, widget: string }
+          - { name: surveyor-general, label: Surveyor General, widget: string }
+          - { name: propriety, label: Propriety, widget: string }
+          - { name: east-west-line, label: East-West Line, widget: string }
+          - { name: land-titles, label: Land Titles, widget: string }
+
+  - name: resources
+    label: Resources
+    files:
+      - name: resources
+        label: Resources
+        file: src/data/resources.json
+        format: json
+        preview_path: /resources
+        fields:
+          - name: nyt
+            label: New York Times articles
+            label_singular: article
+            widget: list
+            summary: "{{date}} {{title}}"
+            fields:
+              - {
+                  name: date,
+                  label: Date of issue,
+                  widget: datetime,
+                  time_format: false,
+                  format: YYYY-MM-DD,
+                }
+              - name: page
+                label: Page
+                widget: number
+                value_type: int
+                required: false
+                hint: Shown when the article has no headline.
+              - { name: title, label: Headline, widget: string, required: false }
+              - {
+                  name: href,
+                  label: Link,
+                  widget: string,
+                  pattern: ["^https://", "Must start with https://"],
+                }
+          - name: teaching
+            label: For teachers
+            label_singular: link
+            widget: list
+            summary: "{{title}}"
+            fields: &links
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: href,
+                  label: Link,
+                  widget: string,
+                  pattern: ["^https://", "Must start with https://"],
+                }
+              - { name: description, label: Description, widget: string }
+          - name: related
+            label: Related sites
+            label_singular: link
+            widget: list
+            summary: "{{title}}"
+            fields: *links
