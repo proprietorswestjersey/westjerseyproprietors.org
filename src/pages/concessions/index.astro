@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import { chapterHref, parts, subtitle, title } from "../../data/concessions";
+---
+
+<Base
+  title={title}
+  description="The 1677 Concessions and Agreements of West New Jersey, chapter by chapter."
+>
+  <div class="container measure-container">
+    <p class="eyebrow">1677</p>
+    <h1>{title}</h1>
+    <p class="lead">{subtitle}</p>
+    <p>
+      The Concessions and Agreements set out how the Province of West New Jersey would be governed
+      and how its land would be laid out. The text keeps its original spelling, one chapter to a
+      page.
+    </p>
+    {parts.map((part) => (
+      <section aria-labelledby={`part-${part.number}`}>
+        <h2 id={`part-${part.number}`} class="part-title">
+          {part.title}
+        </h2>
+        {part.title !== `Chapters ${part.first}–${part.last}` && (
+          <p class="fg-3">
+            Chapters {part.first}–{part.last}
+          </p>
+        )}
+        <ul class="chapter-list">
+          {Array.from({ length: part.last - part.first + 1 }, (_, i) => part.first + i).map((n) => (
+            <li>
+              <a href={chapterHref(n)}>Chapter {n}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

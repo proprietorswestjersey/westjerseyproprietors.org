@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import { nytArticles, related, teaching, type Link } from "../data/resources";
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+---
+
+<Base
+  title="Resources"
+  description="Newspaper coverage, teaching material and related sites about the West Jersey proprietors."
+>
+  <div class="container measure-container">
+    <h1>Resources</h1>
+    <p class="lead">Where to read more about the West Jersey proprietors.</p>
+
+    <section aria-labelledby="nyt">
+      <h2 id="nyt">The New York Times</h2>
+      <p>
+        The Times has covered the proprietors and their elections since the 1890s. Older articles
+        open in TimesMachine, which needs a Times subscription.
+      </p>
+      <ul class="resource-list">
+        {nytArticles.map((article) => (
+          <li>
+            <a href={article.href}>{article.title ?? formatDate(article.date)}</a>
+            <span class="fg-3">
+              {article.title ? formatDate(article.date) : `Page ${article.page}`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {(
+      [
+        ["teaching", "For teachers", teaching],
+        ["related", "Related sites", related],
+      ] as const
+    ).map(([id, heading, links]: readonly [string, string, readonly Link[]]) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{heading}</h2>
+        <ul class="resource-list">
+          {links.map((link) => (
+            <li>
+              <a href={link.href}>{link.title}</a>
+              <span class="fg-3">{link.description}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

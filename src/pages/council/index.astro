@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import { councilSections, councilSummaries } from "../../data/council";
+
+const sections = await councilSections();
+---
+
+<Base
+  title="The Council"
+  description="How the Council of Proprietors of West Jersey came to be, how it is elected, and what it does."
+>
+  <div class="container measure-container">
+    <h1>The Council</h1>
+    <p class="lead">
+      Nine proprietors, elected each April, and the Surveyor General make up the Council of
+      Proprietors of West Jersey.
+    </p>
+    <ul class="resource-list">
+      {sections.map((section) => (
+        <li>
+          <a href={`/council/${section.id}`}>{section.data.label}</a>
+          <span class="fg-3">{councilSummaries[section.id]}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,33 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import PrevNext from "../../components/PrevNext.astro";
+import Section from "../../layouts/Section.astro";
+import { councilNav, councilSections } from "../../data/council";
+
+export const getStaticPaths = (async () => {
+  const sections = await councilSections();
+  return sections.map((section, index) => ({
+    params: { slug: section.id },
+    props: { section, prev: sections[index - 1], next: sections[index + 1], sections },
+  }));
+}) satisfies GetStaticPaths;
+
+const { section, prev, next, sections } = Astro.props;
+const { Content } = await render(section);
+const link = (s: typeof section | undefined) =>
+  s && { href: `/council/${s.id}`, label: s.data.label };
+---
+
+<Section
+  title={section.data.label}
+  navLabel="The Council"
+  groups={[{ items: councilNav(sections) }]}
+>
+  <p class="eyebrow">The Council</p>
+  <h1>{section.data.label}</h1>
+  <div class:list={["pamphlet", { timeline: section.id === "history" }]}>
+    <Content />
+  </div>
+  <PrevNext prev={link(prev)} next={link(next)} />
+</Section>
