@@ -16,10 +16,17 @@ const { title, description, navLabel, navHome, groups, compactNav } = Astro.prop
 ---
 
 <Base title={title} description={description}>
-  <div class="container section-layout">
-    <SectionNav label={navLabel} home={navHome} groups={groups} compact={compactNav} />
-    <article>
-      <slot />
-    </article>
+  <div class="container">
+    <div class="row g-8">
+      {/* Long chapter lists follow the text on phones; short lists lead it. */}
+      <div class:list={["md:col-4 lg:col-3", { "order-last md:order-first": compactNav }]}>
+        <SectionNav label={navLabel} home={navHome} groups={groups} compact={compactNav} />
+      </div>
+      <div class="md:col-8 lg:col-7">
+        <article class="prose">
+          <slot />
+        </article>
+      </div>
+    </div>
   </div>
 </Base>
