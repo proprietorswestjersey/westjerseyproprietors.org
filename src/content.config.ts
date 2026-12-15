@@ -59,10 +59,4 @@ const chapters = defineCollection({
   schema: z.object({ number: z.number().int(), part: z.number().int() }),
 });
 
-/** The pamphlet's opening question, for Home and The Council. */
-const pamphlet = defineCollection({
-  loader: pamphletLoader("text", (p) => [{ id: "intro", data: {}, body: withoutBooklet(p.intro) }]),
-  schema: z.object({}),
-});
-
-export const collections = { council, chapters, pamphlet };
+export const collections = { council, chapters };

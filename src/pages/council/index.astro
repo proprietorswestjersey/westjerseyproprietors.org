@@ -1,10 +1,8 @@
 ---
-import { getEntry } from "astro:content";
 import Section from "../../layouts/Section.astro";
 import { councilHome, councilNav, councilSections } from "../../data/council";
 
 const sections = await councilSections();
-const intro = await getEntry("pamphlet", "intro");
 
 /** Moves a section's headings down a level to sit under its h2. */
 function nested(html: string): string {
@@ -23,7 +21,6 @@ function nested(html: string): string {
   groups={[{ items: councilNav(sections) }]}
 >
   <h1>The Council</h1>
-  <div class="pamphlet lead" set:html={intro?.rendered?.html} />
   {sections.map((section) => (
     <section class="council-section" aria-labelledby={section.id}>
       <h2 id={section.id}>
