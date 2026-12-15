@@ -24,10 +24,7 @@ const link = (s: typeof section | undefined) =>
   navLabel="The Council"
   groups={[{ items: councilNav(sections) }]}
 >
-  <p class="eyebrow">The Council</p>
   <h1>{section.data.label}</h1>
-  <div class:list={["pamphlet", { timeline: section.id === "history" }]}>
-    <Content />
-  </div>
+  <Content />
   <PrevNext prev={link(prev)} next={link(next)} />
 </Section>

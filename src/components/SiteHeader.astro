@@ -4,13 +4,13 @@ import { isCurrentTab, siteName, tabs } from "../data/site";
 const { pathname } = Astro.url;
 ---
 
-<header class="site-header">
-  <div class="container">
-    <a class="site-name" href="/">
+<header class="border-bottom mb-10">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between column-gap-6 pt-5">
+    <a class="fs-lg fw-semibold fg-body text-decoration-none py-4" href="/">
       {siteName}
     </a>
     <nav aria-label="Main">
-      <ul class="nav nav-underline">
+      <ul class="nav nav-underline column-gap-3 md:column-gap-5">
         {tabs.map(({ href, label }) => (
           <li class="nav-item">
             <a

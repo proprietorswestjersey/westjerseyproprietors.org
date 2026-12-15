@@ -2,17 +2,25 @@
 import Base from "./Base.astro";
 
 interface Props {
-  frontmatter: {
-    title: string;
-    description?: string;
-  };
+  title?: string;
+  description?: string;
+  /** Set by Markdown pages that use this layout. */
+  frontmatter?: { title: string; description?: string };
 }
 
 const { frontmatter } = Astro.props;
+const title = Astro.props.title ?? frontmatter?.title ?? "";
+const description = Astro.props.description ?? frontmatter?.description;
 ---
 
-<Base title={frontmatter.title} description={frontmatter.description}>
-  <article class="container prose">
-    <slot />
-  </article>
+<Base title={title} description={description}>
+  <div class="container">
+    <div class="row">
+      <div class="lg:col-8">
+        <article class="prose">
+          <slot />
+        </article>
+      </div>
+    </div>
+  </div>
 </Base>

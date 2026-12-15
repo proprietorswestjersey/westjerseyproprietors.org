@@ -1,0 +1,22 @@
+---
+export interface LinkListItem {
+  readonly href: string;
+  readonly title: string;
+  readonly note?: string | undefined;
+}
+
+interface Props {
+  items: readonly LinkListItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="list-group list-group-flush not-prose">
+  {items.map(({ href, title, note }) => (
+    <a class="list-group-item list-group-item-action" href={href}>
+      <span class="d-block fg-primary">{title}</span>
+      {note && <span class="d-block text-sm fg-3">{note}</span>}
+    </a>
+  ))}
+</div>

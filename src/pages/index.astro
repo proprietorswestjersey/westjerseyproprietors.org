@@ -1,30 +1,26 @@
 ---
-import Base from "../layouts/Base.astro";
+import Page from "../layouts/Page.astro";
 import { siteName } from "../data/site";
 ---
 
-<Base title={siteName}>
-  <div class="container measure-container">
-    <h1>{siteName}</h1>
-    <p class="lead">
-      For more than three centuries the Council of Proprietors of West Jersey has managed the land
-      of the western division of New Jersey on behalf of its proprietors.
-    </p>
-    <p>
-      The proprietors hold shares in the hundred parts into which Edward Byllinge’s interest in West
-      Jersey was divided. Their council still grants the original title to land that has never been
-      granted before: it approves surveys made by the Surveyor General and keeps the records of
-      those surveys and of the proprietors’ shares. <a href="/council">How the council works</a>
-    </p>
+<Page title={siteName}>
+  <h1>{siteName}</h1>
+  <p class="text-lg">
+    For more than three centuries the Council of Proprietors of West Jersey has managed the land of
+    the western division of New Jersey on behalf of its proprietors.
+  </p>
+  <p>
+    The proprietors hold shares in the hundred parts into which Edward Byllinge’s interest in West
+    Jersey was divided. Their council still grants the original title to land that has never been
+    granted before: it approves surveys made by the Surveyor General and keeps the records of those
+    surveys and of the proprietors’ shares. <a href="/council">How the council works</a>
+  </p>
 
-    <section aria-labelledby="elections">
-      <h2 id="elections">Annual elections</h2>
-      <p>
-        Each April the proprietors elect the council. Five members are elected at Burlington on
-        April 10, at noon on the northwest corner of High and Broad streets. Four more are elected
-        at Gloucester City on April 13, on Gloucester Green.{" "}
-        <a href="/council/elections">More about the elections</a>
-      </p>
-    </section>
-  </div>
-</Base>
+  <h2>Annual elections</h2>
+  <p>
+    Each April the proprietors elect the council. Five members are elected at Burlington on April
+    10, at noon on the northwest corner of High and Broad streets. Four more are elected at
+    Gloucester City on April 13, on Gloucester Green.{" "}
+    <a href="/council/elections">More about the elections</a>
+  </p>
+</Page>
